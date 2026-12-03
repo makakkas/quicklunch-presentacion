@@ -96,6 +96,25 @@
     </div>
   </div>
 
+  <!-- Diagram Zoom Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="modal-diagram" role="dialog" aria-modal="true" aria-label="Vista ampliada de diagrama">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:13px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);">DIAGRAMA 4+1</div>
+          <h2 id="diag-modal-title" style="font-size:24px;">Vista ampliada</h2>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button type="button" class="btn-editorial" id="btn-toggle-diag-zoom">Zoom 165%</button>
+          <button type="button" class="btn-editorial" id="btn-close-diagram">Cerrar (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-body diag-modal-body" id="diag-modal-body">
+        <img id="diag-modal-img" src="" alt="Diagrama ampliado" />
+      </div>
+    </div>
+  </div>
+
   <script defer src="./js/data.js"></script>
   <script defer src="./js/code-viewer.js"></script>
   <script defer src="./js/demos.js"></script>

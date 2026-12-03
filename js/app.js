@@ -48,6 +48,11 @@
     const indexGrid = document.getElementById('index-grid');
     const modalExplore = document.getElementById('modal-explore');
     const exploreModalBody = document.getElementById('explore-modal-body');
+    const modalDiagram = document.getElementById('modal-diagram');
+    const diagModalTitle = document.getElementById('diag-modal-title');
+    const diagModalBody = document.getElementById('diag-modal-body');
+    const diagModalImg = document.getElementById('diag-modal-img');
+    const btnToggleDiagZoom = document.getElementById('btn-toggle-diag-zoom');
 
     const state = {
       presentationDate: (data.meta && data.meta.defaultPresentationDate) || '2026-12-03',
@@ -63,6 +68,7 @@
       controller: null,
       openIndex,
       openExploreModal,
+      openDiagramLightbox,
     };
 
     const part1 = window.KL.createStationsPart1(ctx);
@@ -118,6 +124,7 @@
       },
       onSceneChanged(scene, idx, stepIdx = 0, steps = []) {
         document.body.classList.toggle('dark-scene', Boolean(scene.dark));
+        document.body.classList.toggle('hide-cap', Boolean(scene.hideCap));
         capEye.textContent = scene.eye;
         if (scene.req) {
           capReq.textContent = scene.req;
@@ -215,6 +222,15 @@
         )
         .join('');
       modalIndex.classList.remove('hidden');
+    }
+
+    function openDiagramLightbox(src, title = 'Diagrama 4+1') {
+      if (!modalDiagram || !diagModalImg) return;
+      diagModalImg.src = src;
+      if (diagModalTitle) diagModalTitle.textContent = title;
+      if (diagModalBody) diagModalBody.classList.remove('is-zoomed');
+      if (btnToggleDiagZoom) btnToggleDiagZoom.textContent = 'Zoom 165%';
+      modalDiagram.classList.remove('hidden');
     }
 
     function openExploreModal(tab = 'code') {
@@ -360,6 +376,17 @@
       if (tab) renderExploreModalTab(tab.dataset.expTab);
     });
 
+    if (modalDiagram) {
+      document.getElementById('btn-close-diagram').addEventListener('click', () => modalDiagram.classList.add('hidden'));
+      btnToggleDiagZoom.addEventListener('click', () => {
+        const z = diagModalBody.classList.toggle('is-zoomed');
+        btnToggleDiagZoom.textContent = z ? 'Ajustar a pantalla' : 'Zoom 165%';
+      });
+      modalDiagram.addEventListener('click', (e) => {
+        if (e.target === modalDiagram) modalDiagram.classList.add('hidden');
+      });
+    }
+
     // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
@@ -393,7 +420,9 @@
         e.preventDefault();
         toggleFullscreen();
       } else if (e.key === 'Escape') {
-        if (!modalIndex.classList.contains('hidden')) {
+        if (modalDiagram && !modalDiagram.classList.contains('hidden')) {
+          modalDiagram.classList.add('hidden');
+        } else if (!modalIndex.classList.contains('hidden')) {
           modalIndex.classList.add('hidden');
         } else if (!modalExplore.classList.contains('hidden')) {
           modalExplore.classList.add('hidden');

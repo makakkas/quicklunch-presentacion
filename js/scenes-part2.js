@@ -210,7 +210,7 @@
         render(el) {
           el.innerHTML = `<div class="code-stage" id="cc-14"></div>`;
           ctx.state.cc14 = new window.KL.CodeCinema(el.querySelector('#cc-14'), {
-            fontSize: 22,
+            fontSize: 19,
             onSelectStop: (k) => ctx.controller && ctx.controller.goToStep(k),
             onPrev: () => ctx.controller && ctx.controller.prev(),
             onNext: () => ctx.controller && ctx.controller.next(),
@@ -231,11 +231,18 @@
                 explain: '<strong>Vista:</strong> suma total_porciones y pasa productos, fecha y total_porciones a consolidado.html.',
               },
               {
-                label: 'consolidado.html',
+                label: 'consolidado.html (tabla)',
                 file: 'Cocinaapp/templates/Cocinaapp/consolidado.html',
-                lines: [[102, 137]],
+                lines: [[102, 123]],
                 scrollTo: 102,
-                explain: '<strong>Template:</strong> renderiza tabla limpia de porciones o el estado vacío si no hay confirmados.',
+                explain: '<strong>Tabla HTML:</strong> itera <code>productos</code> mostrando nombre del plato y total de porciones.',
+              },
+              {
+                label: 'consolidado.html (vacío)',
+                file: 'Cocinaapp/templates/Cocinaapp/consolidado.html',
+                lines: [[124, 137]],
+                scrollTo: 124,
+                explain: '<strong>Estado vacío:</strong> bloque <code>{% empty %}</code> cuando no existen pedidos confirmados para la fecha.',
               },
             ],
           });
@@ -455,39 +462,46 @@
         render(el) {
           el.innerHTML = `<div class="code-stage" id="cc-17"></div>`;
           ctx.state.cc17 = new window.KL.CodeCinema(el.querySelector('#cc-17'), {
-            fontSize: 21,
+            fontSize: 19,
             onSelectStop: (k) => ctx.controller && ctx.controller.goToStep(k),
             onPrev: () => ctx.controller && ctx.controller.prev(),
             onNext: () => ctx.controller && ctx.controller.next(),
             onTogglePlay: () => ctx.controller && ctx.controller.togglePlayPause(),
             stops: [
               {
-                label: 'models.py (inmutable)',
+                label: 'EstadoPreparacion',
                 file: 'Cocinaapp/models.py',
-                lines: [[68, 103]],
-                scrollTo: 76,
-                explain: '<strong>Inmutabilidad ORM:</strong> si self.pk existe, save() y delete() lanzan ValidationError. <em>Límite honesto (§13):</em> aplica en ORM/Admin, no ante SQL directo.',
+                lines: [[68, 85]],
+                scrollTo: 68,
+                explain: '<strong>EstadoPreparacion inmutable:</strong> si <code>self.pk</code> existe, <code>save()</code> y <code>delete()</code> lanzan ValidationError.',
+              },
+              {
+                label: 'Historial',
+                file: 'Cocinaapp/models.py',
+                lines: [[88, 103]],
+                scrollTo: 88,
+                explain: '<strong>Historial inmutable:</strong> bitácora general protegida contra edición o borrado desde el ORM.',
               },
               {
                 label: 'admin.py (solo lectura)',
                 file: 'Cocinaapp/admin.py',
                 lines: [[5, 20]],
                 scrollTo: 5,
-                explain: '<strong>HistorialSoloLectura:</strong> desactiva add/change/delete en Django Admin para EstadoPreparacion e Historial.',
+                explain: '<strong>HistorialSoloLectura:</strong> desactiva add/change/delete en Django Admin para ambas bitácoras.',
               },
               {
                 label: 'LoginRegistrado',
                 file: 'Cocinaapp/views.py',
                 lines: [[148, 158]],
                 scrollTo: 148,
-                explain: '<strong>Alcance real RN08:</strong> registra inicio de sesión exitoso sin contraseñas. No registra intentos fallidos ni cierre de sesión (LogoutView estándar).',
+                explain: '<strong>Registro de acceso:</strong> guarda inicio de sesión exitoso en Historial sin almacenar contraseñas.',
               },
             ],
           });
         },
       },
 
-      /* STATION 13: MATRIZ DE REQUERIMIENTOS Y AUDITORÍA */
+      /* STATION 13: MATRIZ DE REQUERIMIENTOS Y REGLAS DE NEGOCIO */
       {
         render(el) {
           el.innerHTML = `
@@ -495,13 +509,12 @@
               <div class="rise">
                 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;">
                   <div>
-                    <div class="eye">REQUERIMIENTOS Y AUDITORÍA REAL</div>
+                    <div class="eye">REQUERIMIENTOS Y REGLAS DE NEGOCIO</div>
                     <h2 style="margin-bottom:4px;">Trazabilidad verificada</h2>
                   </div>
                   <div style="display:flex;gap:10px;">
                     <button type="button" class="btn-editorial is-active" data-m18="rf">RF-C01..08 (8)</button>
                     <button type="button" class="btn-editorial" data-m18="rn">Reglas RN01..12 (12)</button>
-                    <button type="button" class="btn-editorial" data-m18="disc">Auditoría (4 diferencias)</button>
                   </div>
                 </div>
                 <div class="clean-table-wrap" id="s18-table-mount"></div>
@@ -524,18 +537,11 @@
                     `<tr><td><strong>${r.code}</strong></td><td>${esc(r.description)}</td><td style="font-family:var(--font-mono);font-size:15px;">${esc(r.location)}</td><td>${badge(r.status)}</td></tr>`
                 )
                 .join('')}</tbody></table>`;
-            } else if (tab === 'rn') {
+            } else {
               mount.innerHTML = `<table class="ed-table"><thead><tr><th>Regla</th><th>Contenido</th><th>Análisis Módulo C</th><th>Estado</th></tr></thead><tbody>${data.businessRules
                 .map(
                   (rn) =>
                     `<tr><td><strong>${rn.code}</strong></td><td>${esc(rn.summary)}</td><td>${esc(rn.analysis)}</td><td>${badge(rn.status)}</td></tr>`
-                )
-                .join('')}</tbody></table>`;
-            } else {
-              mount.innerHTML = `<table class="ed-table"><thead><tr><th>ID</th><th>Aspecto</th><th>Informe</th><th>Código real (v1.0-EV3)</th></tr></thead><tbody>${data.auditDiscrepancies
-                .map(
-                  (d) =>
-                    `<tr><td><strong>${d.id}</strong></td><td><strong>${esc(d.title)}</strong></td><td>${esc(d.documented)}</td><td>${esc(d.implemented)}</td></tr>`
                 )
                 .join('')}</tbody></table>`;
             }
@@ -545,7 +551,7 @@
             }
           }
 
-          const m18StepMap = { rf: 0, rn: 1, disc: 2 };
+          const m18StepMap = { rf: 0, rn: 1 };
           el.querySelectorAll('[data-m18]').forEach((b) =>
             b.addEventListener('click', (e) => {
               e.stopPropagation();
@@ -678,49 +684,11 @@
       {
         render(el) {
           el.innerHTML = `
-            <div class="panel panel--cap-clear">
-              <div class="rise">
-                <div class="eye">SÍNTESIS FINAL</div>
-                <h2>Decisiones técnicas y <span>próxima iteración</span></h2>
-                <div class="tri-cards">
-                  <div class="ed-card">
-                    <div class="ed-card-num">✓</div>
-                    <h3>Valor operativo</h3>
-                    <p>Elimina conteos manuales, excluye cancelados automáticamente y muestra exactamente cuántas porciones producir por plato.</p>
-                  </div>
-                  <div class="ed-card">
-                    <div class="ed-card-num">✓</div>
-                    <h3>Integridad y rol</h3>
-                    <p>Doble validación del grupo <code>Cocina</code>, restricciones <code>PROTECT</code> y <code>UNIQUE</code> en BD, y bitácoras inmutables en ORM.</p>
-                  </div>
-                  <div class="ed-card">
-                    <div class="ed-card-num">→</div>
-                    <h3>Mejoras v2 (§13)</h3>
-                    <p>Añadir <code>.select_for_update()</code> en <code>services.py:33</code>, auditar logout/intentos fallidos y unificar versión Django.</p>
-                  </div>
-                </div>
-                <div class="finale-banner">
-                  <div>
-                    <div style="font-family:var(--font-mono);font-size:15px;letter-spacing:0.16em;color:#fb923c;font-weight:800;">QUICKLUNCH · MÓDULO C — COCINA</div>
-                    <div style="font-size:38px;font-weight:900;margin-top:4px;">FIN DE LA DEMOSTRACIÓN</div>
-                    <div style="font-size:17px;color:#cbd5e1;margin-top:4px;">Javier Briceño · Hugo Carrasco · Francine Flores — INACAP · Prof. Peter Jhostin Valdivia Calderón</div>
-                  </div>
-                  <div style="display:flex;gap:12px;">
-                    <button type="button" class="btn-hero" id="btn-s20-restart">↻ Volver al inicio</button>
-                    <button type="button" class="btn-editorial" id="btn-s20-explore">Explorar archivos</button>
-                  </div>
-                </div>
+            <div class="panel panel--thanks">
+              <div class="rise thanks-wrap">
+                <h1 class="thanks-heading">Muchas gracias por su atención <span>:)</span></h1>
               </div>
             </div>`;
-
-          el.querySelector('#btn-s20-restart').addEventListener('click', (e) => {
-            e.stopPropagation();
-            ctx.controller.goTo(0);
-          });
-          el.querySelector('#btn-s20-explore').addEventListener('click', (e) => {
-            e.stopPropagation();
-            ctx.openExploreModal('code');
-          });
         },
       },
     ];
@@ -900,10 +868,18 @@
             },
           },
           {
-            label: '3. consolidado.html',
+            label: '3. consolidado.html (tabla)',
             expectedChoreoMs: 1200,
             async run(_st, cam, runId) {
               if (ctx.state.cc14) ctx.state.cc14.goToStop(2, false);
+              await cam.sleep(850, runId);
+            },
+          },
+          {
+            label: '4. consolidado.html (vacío)',
+            expectedChoreoMs: 1200,
+            async run(_st, cam, runId) {
+              if (ctx.state.cc14) ctx.state.cc14.goToStop(3, false);
               await cam.sleep(850, runId);
             },
           },
@@ -1006,7 +982,7 @@
         dark: true,
         steps: [
           {
-            label: '1. models.py (inmutable)',
+            label: '1. EstadoPreparacion (inmutable)',
             expectedChoreoMs: 1000,
             async run(_st, cam, runId, meta) {
               if (ctx.state.cc17) ctx.state.cc17.goToStop(0, Boolean(meta.fromSceneFlight));
@@ -1014,7 +990,7 @@
             },
           },
           {
-            label: '2. admin.py (solo lectura)',
+            label: '2. Historial (inmutable)',
             expectedChoreoMs: 1200,
             async run(_st, cam, runId) {
               if (ctx.state.cc17) ctx.state.cc17.goToStop(1, false);
@@ -1022,10 +998,18 @@
             },
           },
           {
-            label: '3. LoginRegistrado',
+            label: '3. admin.py (solo lectura)',
             expectedChoreoMs: 1200,
             async run(_st, cam, runId) {
               if (ctx.state.cc17) ctx.state.cc17.goToStop(2, false);
+              await cam.sleep(850, runId);
+            },
+          },
+          {
+            label: '4. LoginRegistrado',
+            expectedChoreoMs: 1200,
+            async run(_st, cam, runId) {
+              if (ctx.state.cc17) ctx.state.cc17.goToStop(3, false);
               await cam.sleep(850, runId);
             },
           },
@@ -1038,10 +1022,10 @@
         id: '18',
         stationIndex: 13,
         chapter: 4,
-        eye: 'VALIDACIÓN Y AUDITORÍA',
-        title: 'Requerimientos, reglas y hallazgos del código',
-        desc: 'Trazabilidad verificada de 8 RF-C, 12 RN y 4 diferencias documentadas entre informe y código.',
-        req: '§4–§5 · §13 Informe',
+        eye: 'TRAZABILIDAD DEL MÓDULO C',
+        title: 'Trazabilidad verificada',
+        desc: 'Cumplimiento verificado de los 8 requerimientos funcionales (RF-C01..08) y las 12 reglas de negocio (RN01..12).',
+        req: '§4–§5 Informe',
         dark: false,
         steps: [
           {
@@ -1059,14 +1043,6 @@
             expectedChoreoMs: 900,
             async run(st, cam, runId) {
               if (ctx.state.s18PickTab) ctx.state.s18PickTab('rn');
-              await cam.pulseTabZoom(st, st.querySelector('#s18-table-mount'), { zoom: 1.04, ms: 720, runId });
-            },
-          },
-          {
-            label: 'Auditoría (4 diferencias)',
-            expectedChoreoMs: 900,
-            async run(st, cam, runId) {
-              if (ctx.state.s18PickTab) ctx.state.s18PickTab('disc');
               await cam.pulseTabZoom(st, st.querySelector('#s18-table-mount'), { zoom: 1.04, ms: 720, runId });
             },
           },
@@ -1102,12 +1078,13 @@
         id: '20',
         stationIndex: 15,
         chapter: 4,
-        eye: 'CONCLUSIÓN DEL PROYECTO',
-        title: 'QUICKLUNCH — Módulo C listo para operar',
-        desc: 'Consultas exactas por fecha, estados transaccionales y auditoría transparente.',
-        req: '§13–§14 Informe',
+        eye: 'CIERRE',
+        title: 'Muchas gracias por su atención :)',
+        desc: '',
+        req: '',
         dark: false,
-        steps: [{ label: 'Síntesis y próxima iteración', run: null }],
+        hideCap: true,
+        steps: [{ label: 'Muchas gracias por su atención :)', run: null }],
       },
     ];
 

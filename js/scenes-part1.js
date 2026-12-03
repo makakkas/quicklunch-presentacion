@@ -489,36 +489,45 @@
       {
         render(el) {
           el.innerHTML = `
-            <div class="panel panel--cap-clear">
+            <div class="panel panel--diagram">
               <div class="rise">
-                <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;">
+                <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;">
                   <div>
-                    <div class="eye">SELECCIÓN DE VISTAS 4+1</div>
-                    <h2 style="margin-bottom:4px;font-size:62px;">Diagramas reales del sistema</h2>
+                    <div class="eye" style="font-size:15px;margin-bottom:3px;">SELECCIÓN DE VISTAS 4+1</div>
+                    <h2 style="margin:0;font-size:42px;">Diagramas reales del sistema</h2>
                   </div>
-                  <div style="display:flex;gap:10px;flex-shrink:0;">
-                    <button type="button" class="btn-editorial is-active" data-diag="erd">Fig. 1 · Modelo ER (Lógica)</button>
-                    <button type="button" class="btn-editorial" data-diag="act">Fig. 2 · Actividad Estado (Procesos)</button>
-                    <button type="button" class="btn-editorial" data-diag="uc">Fig. 3 · Casos de Uso (+1)</button>
+                  <div style="display:flex;gap:8px;flex-shrink:0;align-items:center;">
+                    <button type="button" class="btn-editorial is-active" style="padding:11px 18px;font-size:15px;" data-diag="erd">Fig. 1 · Modelo ER (Lógica)</button>
+                    <button type="button" class="btn-editorial" style="padding:11px 18px;font-size:15px;" data-diag="act">Fig. 2 · Actividad Estado (Procesos)</button>
+                    <button type="button" class="btn-editorial" style="padding:11px 18px;font-size:15px;" data-diag="uc">Fig. 3 · Casos de Uso (+1)</button>
+                    <button type="button" class="btn-editorial" id="s04-zoom-btn" style="padding:11px 18px;font-size:15px;" title="Ampliar diagrama">🔍 Ampliar</button>
                   </div>
                 </div>
                 <div class="diagram-stage">
-                  <img id="s04-diag-img" src="./assets/images/erd-diagram.svg" alt="Diagrama 4+1 del Módulo C" />
+                  <img id="s04-diag-img" src="./assets/images/diagrama-er.png" style="cursor:zoom-in;" alt="Diagrama 4+1 del Módulo C" />
                 </div>
               </div>
             </div>`;
 
           const img = el.querySelector('#s04-diag-img');
           const map = {
-            erd: './assets/images/erd-diagram.svg',
-            act: './assets/images/activity-state-change.svg',
-            uc: './assets/images/use-cases.svg',
+            erd: './assets/images/diagrama-er.png',
+            act: './assets/images/diagrama-actividad.png',
+            uc: './assets/images/diagrama-casos-uso.jpg',
           };
+          const labelMap = {
+            erd: 'Fig. 1 · Modelo ER (Lógica)',
+            act: 'Fig. 2 · Actividad Estado (Procesos)',
+            uc: 'Fig. 3 · Casos de Uso (+1)',
+          };
+          let activeDiag = 'erd';
+
           Object.values(map).forEach((src) => {
             const preload = new Image();
             preload.src = src;
           });
           function pickDiag(k) {
+            activeDiag = k;
             el.querySelectorAll('[data-diag]').forEach((x) => x.classList.toggle('is-active', x.dataset.diag === k));
             const targetSrc = map[k];
             if (img.getAttribute('src') === targetSrc) {
@@ -546,6 +555,14 @@
               }
             });
           });
+          const openCurLightbox = (e) => {
+            e.stopPropagation();
+            if (ctx.openDiagramLightbox) {
+              ctx.openDiagramLightbox(map[activeDiag] || img.getAttribute('src'), labelMap[activeDiag] || 'Diagrama 4+1');
+            }
+          };
+          img.addEventListener('click', openCurLightbox);
+          el.querySelector('#s04-zoom-btn').addEventListener('click', openCurLightbox);
           ctx.state.s04PickDiag = (k) => pickDiag(k);
         },
       },
@@ -731,7 +748,7 @@
         render(el) {
           el.innerHTML = `<div class="code-stage" id="cc-07"></div>`;
           ctx.state.cc07 = new window.KL.CodeCinema(el.querySelector('#cc-07'), {
-            fontSize: 22,
+            fontSize: 19,
             onSelectStop: (k) => ctx.controller && ctx.controller.goToStep(k),
             onPrev: () => ctx.controller && ctx.controller.prev(),
             onNext: () => ctx.controller && ctx.controller.next(),
@@ -761,7 +778,7 @@
         render(el) {
           el.innerHTML = `<div class="code-stage" id="cc-09"></div>`;
           ctx.state.cc09 = new window.KL.CodeCinema(el.querySelector('#cc-09'), {
-            fontSize: 22,
+            fontSize: 19,
             onSelectStop: (k) => ctx.controller && ctx.controller.goToStep(k),
             onPrev: () => ctx.controller && ctx.controller.prev(),
             onNext: () => ctx.controller && ctx.controller.next(),
@@ -791,7 +808,7 @@
         render(el) {
           el.innerHTML = `<div class="code-stage" id="cc-11"></div>`;
           ctx.state.cc11 = new window.KL.CodeCinema(el.querySelector('#cc-11'), {
-            fontSize: 21,
+            fontSize: 19,
             onSelectStop: (k) => ctx.controller && ctx.controller.goToStep(k),
             onPrev: () => ctx.controller && ctx.controller.prev(),
             onNext: () => ctx.controller && ctx.controller.next(),
@@ -802,7 +819,7 @@
                 file: 'Cocinaapp/services.py',
                 lines: [[29, 37]],
                 scrollTo: 29,
-                explain: '<strong>@transaction.atomic:</strong> valida rol Cocina (doble barrera) y bloquea pedidos cancelados. <em>Auditoría:</em> el informe cita select_for_update(), ausente en línea 33.',
+                explain: '<strong>@transaction.atomic:</strong> valida rol Cocina (doble barrera), obtiene el pedido y bloquea pedidos cancelados antes de mutar registros.',
               },
               {
                 label: 'Avance / Retroceso',

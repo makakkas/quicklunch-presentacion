@@ -330,7 +330,8 @@ body.dark-scene #cap-desc {
   color: #cbd5e1;
 }
 
-body.explore-mode #cap {
+body.explore-mode #cap,
+body.hide-cap #cap {
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;

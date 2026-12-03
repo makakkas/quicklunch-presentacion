@@ -130,7 +130,11 @@
     constructor(containerEl, opts = {}) {
       this.container = containerEl;
       this.stops = opts.stops || [];
-      this.fontSize = opts.fontSize || 22;
+      this.baseFontSize = opts.fontSize || 19;
+      this.fontSize = this.baseFontSize;
+      this.userZoomOffset = 0;
+      this.lastHighlightLines = [];
+      this.lastScrollToLine = 1;
       this.stopIdx = 0;
       this.tourPaused = false;
       this.tourTimer = null;
@@ -158,6 +162,7 @@
               <button type="button" class="cc-btn" data-role="toggle-scroll">⏸ Pausar recorrido</button>
               <button type="button" class="cc-btn" data-role="next-stop">Siguiente ›</button>
               <button type="button" class="cc-btn" data-role="zoom-out">A-</button>
+              <button type="button" class="cc-btn" data-role="zoom-fit" title="Ajustar bloque completo en pantalla">Ajustar</button>
               <button type="button" class="cc-btn" data-role="zoom-in">A+</button>
               <select class="cc-select" data-role="file-select" aria-label="Cambiar archivo fuente">
                 ${files.map((f) => `<option value="${escapeHtml(f)}" ${f === this.currentFile ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('')}
@@ -229,17 +234,23 @@
       });
       this.container.querySelector('[data-role="zoom-in"]').addEventListener('click', (e) => {
         e.stopPropagation();
-        this.fontSize = Math.min(28, this.fontSize + 2);
-        this.bodyEl.style.fontSize = `${this.fontSize}px`;
+        this.userZoomOffset = Math.min(8, this.userZoomOffset + 2);
+        this.fitAndScroll(this.lastHighlightLines, this.lastScrollToLine, true);
       });
       this.container.querySelector('[data-role="zoom-out"]').addEventListener('click', (e) => {
         e.stopPropagation();
-        this.fontSize = Math.max(16, this.fontSize - 2);
-        this.bodyEl.style.fontSize = `${this.fontSize}px`;
+        this.userZoomOffset = Math.max(-6, this.userZoomOffset - 2);
+        this.fitAndScroll(this.lastHighlightLines, this.lastScrollToLine, true);
+      });
+      this.container.querySelector('[data-role="zoom-fit"]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.userZoomOffset = 0;
+        this.fitAndScroll(this.lastHighlightLines, this.lastScrollToLine, false);
       });
       this.fileSelect.addEventListener('change', (e) => {
         e.stopPropagation();
         this.stopTour();
+        this.userZoomOffset = 0;
         this.renderFile(e.target.value, [], 1, 'Exploración manual del archivo seleccionado.');
         this.triggerBodySwap();
       });
@@ -321,18 +332,92 @@
         this.explainEl.innerHTML = explainText;
       }
 
-      const targetLine = scrollToLine || (sorted.length ? sorted[0] : 1);
+      this.lastHighlightLines = highlightLines;
+      this.lastScrollToLine = scrollToLine;
+
       window.requestAnimationFrame(() => {
-        const el = this.bodyEl.querySelector(`[data-line="${targetLine}"]`);
-        if (el) {
-          const top = Math.max(0, el.offsetTop - this.bodyEl.clientHeight * 0.24);
-          smoothScrollTo(this.bodyEl, top, instant ? 0 : 820);
+        this.fitAndScroll(highlightLines, scrollToLine, instant);
+      });
+    }
+
+    fitAndScroll(highlightLines = [], scrollToLine = 1, instant = false) {
+      const files = (window.KL_PROJECT_DATA && window.KL_PROJECT_DATA.sourceFiles) || {};
+      const fileObj = files[this.currentFile];
+      if (!fileObj || !this.bodyEl) return;
+
+      const hlSet = new Set();
+      (highlightLines || []).forEach((range) => {
+        if (Array.isArray(range) && range.length === 2) {
+          for (let l = range[0]; l <= range[1]; l++) hlSet.add(l);
+        } else if (typeof range === 'number') {
+          hlSet.add(range);
         }
       });
+      const sorted = Array.from(hlSet).sort((a, b) => a - b);
+
+      let firstLine = 1;
+      let lastLine = fileObj.lineCount;
+      if (fileObj.lineCount <= 26) {
+        firstLine = 1;
+        lastLine = fileObj.lineCount;
+      } else if (sorted.length > 0) {
+        firstLine = sorted[0];
+        lastLine = sorted[sorted.length - 1];
+      } else {
+        firstLine = scrollToLine || 1;
+        lastLine = Math.min(fileObj.lineCount, firstLine + 24);
+      }
+
+      const firstEl = this.bodyEl.querySelector(`[data-line="${firstLine}"]`);
+      const lastEl = this.bodyEl.querySelector(`[data-line="${lastLine}"]`);
+      const bodyH = this.bodyEl.clientHeight || 660;
+      const availH = Math.max(240, bodyH - 36);
+
+      let autoPx = this.baseFontSize;
+      this.bodyEl.style.fontSize = `${autoPx}px`;
+
+      if (firstEl && lastEl) {
+        for (let pass = 0; pass < 3; pass++) {
+          const spanH = (lastEl.offsetTop + lastEl.offsetHeight) - firstEl.offsetTop;
+          if (spanH > availH) {
+            if (pass === 0) {
+              autoPx = Math.max(12.5, Math.floor((autoPx * (availH / spanH)) * 2) / 2);
+            } else {
+              autoPx = Math.max(12, autoPx - 0.5);
+            }
+            this.bodyEl.style.fontSize = `${autoPx}px`;
+          } else {
+            break;
+          }
+        }
+      }
+
+      this.fontSize = Math.max(12, Math.min(26, autoPx + (this.userZoomOffset || 0)));
+      this.bodyEl.style.fontSize = `${this.fontSize}px`;
+
+      if (firstEl && lastEl) {
+        const topEdge = firstEl.offsetTop;
+        const botEdge = lastEl.offsetTop + lastEl.offsetHeight;
+        const blockH = botEdge - topEdge;
+        let targetTop = 0;
+
+        if (blockH <= bodyH - 16) {
+          targetTop = (topEdge + botEdge) / 2 - bodyH / 2;
+          targetTop = Math.min(targetTop, Math.max(0, topEdge - 8));
+          targetTop = Math.max(targetTop, botEdge - bodyH + 8);
+        } else {
+          targetTop = Math.max(0, topEdge - 10);
+        }
+
+        const maxScroll = Math.max(0, this.bodyEl.scrollHeight - bodyH);
+        targetTop = Math.max(0, Math.min(maxScroll, targetTop));
+        smoothScrollTo(this.bodyEl, targetTop, instant ? 0 : 480);
+      }
     }
 
     goToStop(idx, instant = false) {
       if (!this.stops.length) return;
+      this.userZoomOffset = 0;
       this.stopIdx = Math.max(0, Math.min(this.stops.length - 1, idx));
       const stop = this.stops[this.stopIdx];
 
