@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUICKLUNCH — Módulo C: Cocina | Presentación Cinematográfica</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/presentation.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/quicklunch-replica.css" />
+</head>
+<body>
+  <div id="stage">
+    <!-- Curtain de entrada suave -->
+    <div id="load">
+      <div class="load-mark">
+        <span class="load-dot"></span>
+        <span>QUICK<strong>LUNCH</strong> · Módulo C</span>
+      </div>
+    </div>
+
+    <div id="world">
+      <!-- Choreography Spotlight & Animated Cursor inside #world -->
+      <div id="visor" aria-hidden="true"></div>
+      <svg id="cur" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M4 2.5L23.5 12L14 15L10.5 24.5L4 2.5Z" fill="#ea580c" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Minimal Floating HUD -->
+    <div id="hud">
+      <div id="top-veil" aria-hidden="true"></div>
+      <nav id="top" aria-label="Progreso por capítulos"></nav>
+
+      <aside id="cap" aria-live="polite">
+        <div id="cap-meta">
+          <span id="cap-eye">PRESENTACIÓN</span>
+          <span id="cap-req" class="hidden">RF-C01</span>
+          <span id="cap-step" class="hidden">Paso 1 / 1</span>
+        </div>
+        <h3 id="cap-title">QUICKLUNCH</h3>
+        <p id="cap-desc">Módulo C — Cocina</p>
+        <div id="cap-auto-track" aria-hidden="true"><div id="cap-auto-fill"></div></div>
+      </aside>
+
+      <div id="cnt">
+        <div class="cnt-steps hidden" id="cnt-steps" aria-label="Pasos de la escena"></div>
+        <div class="cnt-top">
+          <div class="hud-pills">
+            <button type="button" class="hud-btn" id="hud-btn-prev" title="Anterior (←)">‹</button>
+            <button type="button" class="hud-btn" id="hud-btn-next" title="Siguiente / Avanzar (→)">›</button>
+            <button type="button" class="hud-btn" id="hud-btn-auto" title="Auto (A / Espacio)">▶ Auto</button>
+            <button type="button" class="hud-btn" id="hud-btn-speed" title="Velocidad de reproducción">1x</button>
+            <button type="button" class="hud-btn" id="hud-btn-explore" title="Explorar · arrastrar/zoom (E)">Explorar</button>
+            <button type="button" class="hud-btn" id="hud-btn-index" title="Índice (M)">Índice</button>
+            <button type="button" class="hud-btn" id="hud-btn-full" title="Pantalla completa (F)">⛶</button>
+          </div>
+          <div class="cnt-num" id="cnt-num">01 <span>/ 20</span></div>
+        </div>
+        <div class="cnt-hints">← → paso a paso · Shift+←/→ escena · Espacio/A auto · E explorar · M índice · F pantalla completa</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene Index Modal (M) -->
+  <div class="modal-backdrop hidden" id="modal-index" role="dialog" aria-modal="true" aria-label="Índice de escenas">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:13px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);">NAVEGACIÓN DIRECTA</div>
+          <h2 style="font-size:26px;">Escenas de la presentación (20)</h2>
+        </div>
+        <button type="button" class="btn-editorial" id="btn-close-index">Cerrar (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <div class="index-grid" id="index-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Exploration Modal (Código 19 archivos & Capturas Reales) -->
+  <div class="modal-backdrop hidden" id="modal-explore" role="dialog" aria-modal="true" aria-label="Explorador de archivos y capturas">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button type="button" class="btn-editorial is-active" data-exp-tab="code">Código Fuente (19 archivos)</button>
+          <button type="button" class="btn-editorial" data-exp-tab="shots">Capturas Reales Django (6)</button>
+        </div>
+        <button type="button" class="btn-editorial" id="btn-close-explore">Volver a la escena actual</button>
+      </div>
+      <div class="modal-body" id="explore-modal-body"></div>
+    </div>
+  </div>
+
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/code-viewer.js"></script>
+  <script defer src="./js/demos.js"></script>
+  <script defer src="./js/camera.js"></script>
+  <script defer src="./js/navigation.js"></script>
+  <script defer src="./js/scenes-part1.js"></script>
+  <script defer src="./js/scenes-part2.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>

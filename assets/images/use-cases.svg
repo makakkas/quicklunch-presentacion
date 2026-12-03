@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 680" fill="none">
+  <rect width="1580" height="680" rx="22" fill="#ffffff" stroke="#dfe7f2" stroke-width="2"/>
+  <g font-family="Plus Jakarta Sans, Inter, Segoe UI, sans-serif">
+    <text x="48" y="50" fill="#ea580c" font-size="15" font-weight="800" letter-spacing="2">VISTA DE ESCENARIOS (+1) · FIGURA 3 DEL INFORME (CASOS DE USO)</text>
+    <text x="48" y="82" fill="#0f1b33" font-size="25" font-weight="800">Actores, Permisos y Frontera del Sistema QuickLunch — Módulo C</text>
+
+    <!-- System boundary -->
+    <rect x="330" y="108" width="920" height="536" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="790" y="138" text-anchor="middle" fill="#0f1b33" font-size="16" font-weight="800">Sistema QuickLunch — Módulo C: Cocina (Django + MySQL)</text>
+
+    <!-- Actors Left -->
+    <g>
+      <circle cx="135" cy="180" r="22" fill="#eff6ff" stroke="#0b6ba8" stroke-width="2.5"/>
+      <path d="M 135 202 L 135 245 M 105 220 L 165 220 M 135 245 L 112 275 M 135 245 L 158 275" stroke="#0b6ba8" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="135" y="298" text-anchor="middle" fill="#0f1b33" font-size="15" font-weight="800">Visitante</text>
+      <text x="135" y="317" text-anchor="middle" fill="#5a6a86" font-size="13">(Sin sesión · HTTP 302)</text>
+
+      <circle cx="135" cy="405" r="24" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+      <path d="M 135 429 L 135 478 M 102 450 L 168 450 M 135 478 L 110 512 M 135 478 L 160 512" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+      <text x="135" y="538" text-anchor="middle" fill="#c2410c" font-size="16" font-weight="800">Personal de Cocina</text>
+      <text x="135" y="558" text-anchor="middle" fill="#5a6a86" font-size="13">Actor Principal (Grupo "Cocina")</text>
+    </g>
+
+    <!-- Actors Right -->
+    <g>
+      <circle cx="1445" cy="195" r="22" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+      <path d="M 1445 217 L 1445 260 M 1415 235 L 1475 235 M 1445 260 L 1422 290 M 1445 260 L 1468 290" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="1445" y="313" text-anchor="middle" fill="#b91c1c" font-size="15" font-weight="800">Trabajador</text>
+      <text x="1445" y="332" text-anchor="middle" fill="#5a6a86" font-size="13">Prueba negativa (HTTP 403)</text>
+
+      <circle cx="1445" cy="445" r="22" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+      <path d="M 1445 467 L 1445 510 M 1415 485 L 1475 485 M 1445 510 L 1422 540 M 1445 510 L 1468 540" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="1445" y="563" text-anchor="middle" fill="#0f1b33" font-size="15" font-weight="800">Administrador</text>
+      <text x="1445" y="582" text-anchor="middle" fill="#5a6a86" font-size="13">Consola /admin/ &amp; CLI</text>
+    </g>
+
+    <!-- Use Case Bubbles -->
+    <ellipse cx="520" cy="182" rx="145" ry="28" fill="#ffffff" stroke="#0b6ba8" stroke-width="2"/>
+    <text x="520" y="187" text-anchor="middle" fill="#0f1b33" font-size="14" font-weight="700">UC01–02: Login / Logout</text>
+
+    <ellipse cx="1020" cy="182" rx="170" ry="28" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="1020" y="187" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="700">UC11: Denegar acceso HTTP 403</text>
+
+    <ellipse cx="520" cy="260" rx="165" ry="30" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="520" y="265" text-anchor="middle" fill="#0f1b33" font-size="14" font-weight="700">UC03: Consultar pedidos (/cocina/)</text>
+
+    <ellipse cx="1020" cy="260" rx="165" ry="28" fill="#ffffff" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="1020" y="265" text-anchor="middle" fill="#475569" font-size="13.5" font-weight="600">UC04: Filtrar por estado («extend»)</text>
+
+    <ellipse cx="520" cy="340" rx="165" ry="30" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="520" y="345" text-anchor="middle" fill="#0f1b33" font-size="14" font-weight="700">UC05: Ver consolidado porciones</text>
+
+    <ellipse cx="520" cy="422" rx="165" ry="30" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+    <text x="520" y="427" text-anchor="middle" fill="#c2410c" font-size="14" font-weight="800">UC06: Avanzar estado (+1 paso)</text>
+
+    <ellipse cx="520" cy="502" rx="165" ry="30" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="520" y="507" text-anchor="middle" fill="#0f1b33" font-size="14" font-weight="700">UC07: Retroceder con justificación</text>
+
+    <ellipse cx="520" cy="582" rx="165" ry="30" fill="#ffffff" stroke="#0f9d6a" stroke-width="2"/>
+    <text x="520" y="587" text-anchor="middle" fill="#065f46" font-size="14" font-weight="700">UC08–09: Consultar historial y bitácora</text>
+
+    <ellipse cx="1020" cy="365" rx="175" ry="30" fill="#ecfdf5" stroke="#0f9d6a" stroke-width="2"/>
+    <text x="1020" y="370" text-anchor="middle" fill="#065f46" font-size="14" font-weight="700">UC10: Verificar rol (@rol_requerido)</text>
+
+    <ellipse cx="1020" cy="455" rx="175" ry="30" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+    <text x="1020" y="460" text-anchor="middle" fill="#854d0e" font-size="14" font-weight="700">UC12: Registrar auditoría inmutable</text>
+
+    <ellipse cx="1020" cy="555" rx="185" ry="32" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+    <text x="1020" y="551" text-anchor="middle" fill="#0f1b33" font-size="13.5" font-weight="700">UC13–14: Admin lectura /</text>
+    <text x="1020" y="569" text-anchor="middle" fill="#475569" font-size="13">cargar_datos_demo</text>
+
+    <!-- Associations -->
+    <line x1="165" y1="210" x2="375" y2="182" stroke="#0b6ba8" stroke-width="2"/>
+    <line x1="168" y1="430" x2="375" y2="188" stroke="#ea580c" stroke-width="1.8"/>
+    <line x1="168" y1="435" x2="355" y2="262" stroke="#ea580c" stroke-width="2"/>
+    <line x1="168" y1="442" x2="355" y2="340" stroke="#ea580c" stroke-width="2"/>
+    <line x1="168" y1="450" x2="355" y2="422" stroke="#ea580c" stroke-width="2.5"/>
+    <line x1="168" y1="460" x2="355" y2="502" stroke="#ea580c" stroke-width="2"/>
+    <line x1="168" y1="472" x2="355" y2="582" stroke="#0f9d6a" stroke-width="2"/>
+
+    <line x1="1415" y1="220" x2="1190" y2="182" stroke="#b91c1c" stroke-width="2"/>
+    <line x1="1415" y1="485" x2="1205" y2="555" stroke="#475569" stroke-width="2"/>
+
+    <!-- Includes/Extends -->
+    <line x1="685" y1="260" x2="855" y2="260" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="685" y1="340" x2="845" y2="365" stroke="#0f9d6a" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="685" y1="422" x2="845" y2="455" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="685" y1="502" x2="845" y2="462" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4 4"/>
+  </g>
+</svg>

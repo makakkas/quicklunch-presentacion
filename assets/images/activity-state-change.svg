@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 680" fill="none">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f1b33"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect width="1580" height="680" rx="22" fill="#ffffff" stroke="#dfe7f2" stroke-width="2"/>
+  <g font-family="Plus Jakarta Sans, Inter, Segoe UI, sans-serif">
+    <text x="48" y="50" fill="#ea580c" font-size="15" font-weight="800" letter-spacing="2">VISTA DE PROCESOS · FIGURA 2 V2 DEL INFORME (CAMBIO DE ESTADO)</text>
+    <text x="48" y="82" fill="#0f1b33" font-size="25" font-weight="800">Validaciones secuenciales y transacción atómica en actualizar_pedido</text>
+
+    <!-- Column 1: Guardrails -->
+    <rect x="52" y="130" width="330" height="72" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="217" y="162" text-anchor="middle" fill="#0f1b33" font-size="16" font-weight="800">1. ¿Usuario autenticado?</text>
+    <text x="217" y="185" text-anchor="middle" fill="#0b6ba8" font-size="13.5">No → HTTP 302 a /login/</text>
+
+    <rect x="52" y="232" width="330" height="72" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="217" y="264" text-anchor="middle" fill="#0f1b33" font-size="16" font-weight="800">2. ¿Pertenece al grupo Cocina?</text>
+    <text x="217" y="287" text-anchor="middle" fill="#b91c1c" font-size="13.5">No → HTTP 403 (403.html)</text>
+
+    <rect x="52" y="334" width="330" height="72" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="217" y="366" text-anchor="middle" fill="#0f1b33" font-size="16" font-weight="800">3. ¿Solicitud es método POST?</text>
+    <text x="217" y="389" text-anchor="middle" fill="#475569" font-size="13.5">No → Redirigir a lista_pedidos (GET)</text>
+
+    <rect x="52" y="445" width="330" height="90" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+    <text x="217" y="478" text-anchor="middle" fill="#c2410c" font-size="16" font-weight="800">4. Abrir @transaction.atomic</text>
+    <text x="217" y="502" text-anchor="middle" fill="#0f1b33" font-size="14">Pedido.objects.get(id=pedido_id)</text>
+    <text x="217" y="523" text-anchor="middle" fill="#b45309" font-size="12.5" font-weight="700">Nota auditoría: sin select_for_update() en L33</text>
+
+    <!-- Arrows Col 1 -->
+    <line x1="217" y1="202" x2="217" y2="232" stroke="#0f1b33" stroke-width="2.5" marker-end="url(#arrDark)"/>
+    <line x1="217" y1="304" x2="217" y2="334" stroke="#0f1b33" stroke-width="2.5" marker-end="url(#arrDark)"/>
+    <line x1="217" y1="406" x2="217" y2="445" stroke="#0f1b33" stroke-width="2.5" marker-end="url(#arrDark)"/>
+    <path d="M 382 490 L 458 175" stroke="#0f1b33" stroke-width="2.5" marker-end="url(#arrDark)"/>
+
+    <!-- Column 2: Business Rules -->
+    <rect x="460" y="130" width="420" height="82" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="670" y="164" text-anchor="middle" fill="#0f1b33" font-size="16" font-weight="800">5. ¿pedido.estado == "confirmado"?</text>
+    <text x="670" y="189" text-anchor="middle" fill="#475569" font-size="13.5">Cancelados permanecen intactos y bloqueados (RN04)</text>
+
+    <rect x="460" y="242" width="420" height="88" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="670" y="276" text-anchor="middle" fill="#0f1b33" font-size="16" font-weight="800">6. ¿Avance (+1) o retroceso (-1)?</text>
+    <text x="670" y="302" text-anchor="middle" fill="#475569" font-size="13.5">Rechaza saltos (pendiente → preparado) o repetidos</text>
+
+    <rect x="460" y="362" width="420" height="92" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="670" y="396" text-anchor="middle" fill="#0f1b33" font-size="16" font-weight="800">7. Si es retroceso: ¿justificacion.strip()?</text>
+    <text x="670" y="422" text-anchor="middle" fill="#475569" font-size="13.5">Vacío o solo espacios → ValueError + Rollback</text>
+
+    <line x1="670" y1="212" x2="670" y2="242" stroke="#0f1b33" stroke-width="2.5" marker-end="url(#arrDark)"/>
+    <line x1="670" y1="330" x2="670" y2="362" stroke="#0f1b33" stroke-width="2.5" marker-end="url(#arrDark)"/>
+
+    <!-- Column 3: Outcomes -->
+    <rect x="970" y="130" width="550" height="190" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <text x="1245" y="168" text-anchor="middle" fill="#b91c1c" font-size="19" font-weight="800">RAMA DE RECHAZO · ROLLBACK ATÓMICO</text>
+    <text x="1000" y="206" fill="#7f1d1d" font-size="15">• Pedido cancelado → ValueError("No se puede cambiar un pedido cancelado.")</text>
+    <text x="1000" y="236" fill="#7f1d1d" font-size="15">• Salto o estado igual → ValueError("El cambio de estado no está permitido.")</text>
+    <text x="1000" y="266" fill="#7f1d1d" font-size="15">• Retroceso sin motivo → ValueError("Debes escribir una justificación...")</text>
+    <text x="1000" y="298" fill="#b91c1c" font-size="14.5" font-weight="700">Resultado: 0 escrituras en BD + messages.error en pedidos.html</text>
+
+    <line x1="880" y1="171" x2="970" y2="171" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#arrRed)"/>
+    <line x1="880" y1="286" x2="970" y2="240" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#arrRed)"/>
+    <line x1="880" y1="408" x2="970" y2="290" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+    <rect x="970" y="362" width="550" height="235" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2.5"/>
+    <text x="1245" y="402" text-anchor="middle" fill="#065f46" font-size="19" font-weight="800">COMMIT TRANSACCIÓN ATÓMICA (3 ESCRITURAS)</text>
+    <text x="1000" y="444" fill="#0f1b33" font-size="15.5" font-weight="700">1. EstadoPreparacion.objects.create(...)</text>
+    <text x="1020" y="468" fill="#475569" font-size="14">estado_anterior, estado_nuevo, usuario, justificacion</text>
+    <text x="1000" y="502" fill="#0f1b33" font-size="15.5" font-weight="700">2. pedido.save(update_fields=["estado_preparacion"])</text>
+    <text x="1000" y="538" fill="#0f1b33" font-size="15.5" font-weight="700">3. Historial.objects.create(entidad, accion)</text>
+    <text x="1000" y="574" fill="#0f9d6a" font-size="14.5" font-weight="800">Redirect 302 → pedidos.html + messages.success</text>
+
+    <path d="M 670 454 L 670 500 L 970 500" stroke="#0f9d6a" stroke-width="3" marker-end="url(#arrDark)"/>
+  </g>
+</svg>

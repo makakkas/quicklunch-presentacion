@@ -1,0 +1,172 @@
+/* Virtual Camera Spotlight (#visor), Cursor (#cur), Click Ripples (.rip), Focus Ring (.fx) & Ticket Keyframes */
+
+@keyframes ambientDrift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+/* Spatial World Station Visibility (keep nearby stations visible during camera zoom-out flyovers) */
+.station {
+  opacity: 0.58;
+  transition: opacity 0.65s ease;
+}
+
+.station.is-visible {
+  opacity: 1;
+}
+
+/* Staggered Editorial Entrances triggered cleanly on arrival */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.station.is-entering .rise > * {
+  animation: riseIn 0.9s cubic-bezier(0.25, 0.6, 0.25, 1) both;
+}
+
+.station.is-entering .rise > *:nth-child(1) { animation-delay: 0.04s; }
+.station.is-entering .rise > *:nth-child(2) { animation-delay: 0.14s; }
+.station.is-entering .rise > *:nth-child(3) { animation-delay: 0.24s; }
+.station.is-entering .rise > *:nth-child(4) { animation-delay: 0.34s; }
+.station.is-entering .rise > *:nth-child(5) { animation-delay: 0.44s; }
+
+/* Smooth Tab Content Scale/Fade Swap */
+@keyframes tabZoomSwap {
+  0% {
+    opacity: 0;
+    transform: scale(0.955) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.tab-zoom-swap {
+  animation: tabZoomSwap 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Fanned Order Ticket Highlight (Scene 02) */
+@keyframes ticketRiseIn {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ticketHi {
+  0% { z-index: 1; }
+  20%, 80% {
+    z-index: 12;
+    translate: var(--tx) 18px;
+    scale: 1.22;
+    transform: rotate(0deg);
+  }
+  100% { z-index: 1; }
+}
+
+@keyframes ticketLbl {
+  0%, 22% { opacity: 0; }
+  38%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Spotlight Frame (#visor) inside #world */
+#visor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200px;
+  height: 120px;
+  border: 4px solid #ea580c;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 9999px rgba(15, 27, 51, 0.14),
+    0 0 38px rgba(234, 88, 12, 0.45);
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  transition:
+    left 0.9s cubic-bezier(0.35, 0, 0.2, 1),
+    top 0.9s cubic-bezier(0.35, 0, 0.2, 1),
+    width 0.9s cubic-bezier(0.35, 0, 0.2, 1),
+    height 0.9s cubic-bezier(0.35, 0, 0.2, 1),
+    opacity 0.45s ease;
+}
+
+#visor.is-on {
+  opacity: 1;
+}
+
+/* Simulated Presentation Cursor (#cur) inside #world */
+#cur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 28;
+  opacity: 0;
+  transform-origin: 0 0;
+  transition:
+    left 0.95s cubic-bezier(0.35, 0, 0.2, 1),
+    top 0.95s cubic-bezier(0.35, 0, 0.2, 1),
+    opacity 0.35s ease;
+  filter: drop-shadow(0 5px 10px rgba(15, 27, 51, 0.35));
+}
+
+#cur.is-on {
+  opacity: 1;
+}
+
+/* Click Ripple (.rip) */
+@keyframes rp {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
+
+.rip {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 4px solid #ea580c;
+  pointer-events: none;
+  z-index: 27;
+  animation: rp 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Active Input/Button Focus Ring during simulated typing/clicking */
+.fx {
+  border-color: #ea580c !important;
+  box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.25) !important;
+  background: #ffffff !important;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}

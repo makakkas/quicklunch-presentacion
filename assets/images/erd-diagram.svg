@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 680" fill="none">
+  <rect width="1580" height="680" rx="22" fill="#ffffff" stroke="#dfe7f2" stroke-width="2"/>
+  <g font-family="Plus Jakarta Sans, Inter, Segoe UI, sans-serif">
+    <text x="48" y="50" fill="#ea580c" font-size="15" font-weight="800" letter-spacing="2">VISTA LÓGICA · FIGURA 1 DEL INFORME (MODELO ENTIDAD-RELACIÓN)</text>
+    <text x="48" y="82" fill="#0f1b33" font-size="25" font-weight="800">5 Modelos de Cocinaapp + Tablas de Autenticación Django</text>
+
+    <!-- auth_group -->
+    <rect x="48" y="120" width="275" height="125" rx="14" fill="#f8fafc" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="48" y="120" width="275" height="38" rx="14" fill="#eff6ff"/>
+    <text x="185" y="145" text-anchor="middle" fill="#0b6ba8" font-size="16" font-weight="800">auth_group</text>
+    <text x="66" y="182" fill="#0f1b33" font-size="14" font-weight="700">PK id : INT</text>
+    <text x="66" y="206" fill="#475569" font-size="14">UK name : VARCHAR(150)</text>
+    <text x="66" y="228" fill="#0b6ba8" font-size="13">Roles: 'Cocina', 'Trabajador'</text>
+
+    <!-- auth_user -->
+    <rect x="48" y="295" width="275" height="165" rx="14" fill="#f8fafc" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="48" y="295" width="275" height="38" rx="14" fill="#eff6ff"/>
+    <text x="185" y="320" text-anchor="middle" fill="#0b6ba8" font-size="16" font-weight="800">auth_user</text>
+    <text x="66" y="356" fill="#0f1b33" font-size="14" font-weight="700">PK id · UK username</text>
+    <text x="66" y="380" fill="#475569" font-size="14">password : PBKDF2 hash</text>
+    <text x="66" y="404" fill="#475569" font-size="14">first_name, last_name, email</text>
+    <text x="66" y="428" fill="#475569" font-size="13">N:M vía auth_user_groups</text>
+
+    <!-- Pedido -->
+    <rect x="425" y="120" width="365" height="205" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+    <rect x="425" y="120" width="365" height="40" rx="14" fill="#ffedd5"/>
+    <text x="607" y="146" text-anchor="middle" fill="#c2410c" font-size="17" font-weight="800">Cocinaapp_pedido</text>
+    <text x="445" y="184" fill="#0f1b33" font-size="14.5" font-weight="700">PK id · FK usuario_id (PROTECT)</text>
+    <text x="445" y="210" fill="#374151" font-size="14">fecha_servicio : DATE</text>
+    <text x="445" y="236" fill="#374151" font-size="14">fecha_hora_creacion : DATETIME</text>
+    <text x="445" y="262" fill="#374151" font-size="14">estado : 'confirmado' | 'cancelado'</text>
+    <text x="445" y="288" fill="#c2410c" font-size="14" font-weight="700">estado_preparacion: pendiente | en_prep | preparado</text>
+
+    <!-- DetallePedido -->
+    <rect x="900" y="120" width="360" height="175" rx="14" fill="#ecfdf5" stroke="#0f9d6a" stroke-width="2.5"/>
+    <rect x="900" y="120" width="360" height="40" rx="14" fill="#d1fae5"/>
+    <text x="1080" y="146" text-anchor="middle" fill="#065f46" font-size="17" font-weight="800">Cocinaapp_detallepedido (N:M)</text>
+    <text x="920" y="184" fill="#0f1b33" font-size="14.5" font-weight="700">PK id · FK pedido_id (PROTECT)</text>
+    <text x="920" y="210" fill="#0f1b33" font-size="14.5" font-weight="700">FK producto_id (PROTECT)</text>
+    <text x="920" y="236" fill="#374151" font-size="14">cantidad : PositiveInt (MinValue &gt;= 1)</text>
+    <text x="920" y="264" fill="#0f9d6a" font-size="13.5" font-weight="700">UQ (pedido_id, producto_id) [BD constraint]</text>
+
+    <!-- Producto -->
+    <rect x="1310" y="120" width="225" height="175" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+    <rect x="1310" y="120" width="225" height="40" rx="14" fill="#ede9fe"/>
+    <text x="1422" y="146" text-anchor="middle" fill="#5b21b6" font-size="16" font-weight="800">Cocinaapp_producto</text>
+    <text x="1328" y="186" fill="#0f1b33" font-size="14" font-weight="700">PK id</text>
+    <text x="1328" y="212" fill="#374151" font-size="14">nombre VARCHAR(100)</text>
+    <text x="1328" y="238" fill="#374151" font-size="14">precio DECIMAL(10,2)</text>
+    <text x="1328" y="264" fill="#374151" font-size="14">activo BOOLEAN (1)</text>
+
+    <!-- EstadoPreparacion -->
+    <rect x="425" y="395" width="445" height="215" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+    <rect x="425" y="395" width="445" height="40" rx="14" fill="#fef08a"/>
+    <text x="647" y="421" text-anchor="middle" fill="#854d0e" font-size="17" font-weight="800">Cocinaapp_estadopreparacion (Auditoría)</text>
+    <text x="445" y="460" fill="#0f1b33" font-size="14" font-weight="700">PK id · FK pedido_id · FK usuario_id (PROTECT)</text>
+    <text x="445" y="486" fill="#374151" font-size="14">estado_anterior · estado_nuevo : VARCHAR(20)</text>
+    <text x="445" y="512" fill="#374151" font-size="14">fecha_hora : DATETIME(6) (auto_now_add)</text>
+    <text x="445" y="538" fill="#374151" font-size="14">justificacion : LONGTEXT (obligatoria en retroceso)</text>
+    <text x="445" y="574" fill="#b91c1c" font-size="13.5" font-weight="700">Inmutable en ORM save()/delete() y Django Admin</text>
+
+    <!-- Historial -->
+    <rect x="935" y="395" width="430" height="215" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <rect x="935" y="395" width="430" height="40" rx="14" fill="#e2e8f0"/>
+    <text x="1150" y="421" text-anchor="middle" fill="#0f1b33" font-size="17" font-weight="800">Cocinaapp_historial (Bitácora General)</text>
+    <text x="955" y="460" fill="#0f1b33" font-size="14" font-weight="700">PK id · FK usuario_id (NULLABLE, PROTECT)</text>
+    <text x="955" y="486" fill="#374151" font-size="14">entidad : VARCHAR(100) ("Sesion", "Pedido X")</text>
+    <text x="955" y="512" fill="#374151" font-size="14">accion : VARCHAR(100) (sin contraseñas)</text>
+    <text x="955" y="538" fill="#374151" font-size="14">fecha_hora : DATETIME(6)</text>
+    <text x="955" y="574" fill="#b91c1c" font-size="13.5" font-weight="700">Inmutable en ORM save()/delete() y Django Admin</text>
+
+    <!-- Connectors & Cardinalities -->
+    <line x1="185" y1="245" x2="185" y2="295" stroke="#0b6ba8" stroke-width="2.5"/>
+    <text x="196" y="276" fill="#0b6ba8" font-size="13" font-weight="700">N : M</text>
+
+    <line x1="323" y1="335" x2="425" y2="225" stroke="#ea580c" stroke-width="2.5"/>
+    <text x="342" y="268" fill="#c2410c" font-size="13" font-weight="700">1 : 0..N</text>
+
+    <line x1="790" y1="205" x2="900" y2="205" stroke="#0f9d6a" stroke-width="2.5"/>
+    <text x="815" y="194" fill="#0f9d6a" font-size="13" font-weight="700">1 : 0..N</text>
+
+    <line x1="1260" y1="205" x2="1310" y2="205" stroke="#8b5cf6" stroke-width="2.5"/>
+    <text x="1264" y="194" fill="#5b21b6" font-size="13" font-weight="700">N:1</text>
+
+    <line x1="607" y1="325" x2="607" y2="395" stroke="#eab308" stroke-width="2.5"/>
+    <text x="618" y="366" fill="#854d0e" font-size="13" font-weight="700">1 : 0..N</text>
+
+    <path d="M 323 415 L 425 460" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M 185 460 L 185 640 L 1150 640 L 1150 610" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="620" y="632" fill="#475569" font-size="13" font-weight="700">0..1 usuario por evento · 0..N eventos por usuario</text>
+  </g>
+</svg>
